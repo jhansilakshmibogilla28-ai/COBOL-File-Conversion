@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
+		<script>
+		(function () {
+			var t = localStorage.getItem("lc-theme");
+			if (t === "dark" || t === "light") {
+				document.documentElement.setAttribute("data-theme", t);
+				var color = t === "dark" ? "#1a1a1a" : "#ffffff";
+				var meta = document.querySelector('meta[name="theme-color"]:not([media])');
+				if (!meta) {
+					meta = document.createElement("meta");
+					meta.name = "theme-color";
+					document.head.appendChild(meta);
+				}
+				meta.content = color;
+			}
+		})();
+		</script>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+		<title>FileConversion – File Conversion Program (COBOL source)</title>
+		<meta
+			name="description"
+			content="COBOL programming exercise: FileConversion – File Conversion Program (COBOL source)."
+		>
+		<link
+			rel="canonical"
+			href="https://bushidocodes.github.io/limerick-cobol/exercises/Exm-FileConversion/Prg-FileConversion.html"
+		>
+		<!-- Open Graph -->
+		<meta property="og:type" content="website">
+		<meta
+			property="og:url"
+			content="https://bushidocodes.github.io/limerick-cobol/exercises/Exm-FileConversion/Prg-FileConversion.html"
+		>
+		<meta property="og:title" content="FileConversion – File Conversion Program (COBOL source)">
+		<meta
+			property="og:description"
+			content="COBOL programming exercise: FileConversion – File Conversion Program (COBOL source)."
+		>
+		<meta property="og:image" content="https://bushidocodes.github.io/limerick-cobol/pics/og/exercises.png">
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="FileConversion – File Conversion Program (COBOL source)">
+		<meta
+			name="twitter:description"
+			content="COBOL programming exercise: FileConversion – File Conversion Program (COBOL source)."
+		>
+		<link href="../../course/Resources/css/course.css" rel="stylesheet">
+		<link href="../../course/Resources/css/course-components.css" rel="stylesheet">
+		<link href="../../course/Resources/vendor/prism/themes/prism.min.css" rel="stylesheet">
+		<script src="../../course/Resources/vendor/prism/prism.min.js" defer></script>
+		<script src="../../course/Resources/vendor/prism/components/prism-cobol.min.js" defer></script>
+		<script src="../../components/theme-toggle.js" defer></script>
+		<script src="../../components/page-hero.js" defer></script>
+		<script src="../../components/site-search.js" defer></script>
+		<script src="../../components/copy-button.js" defer></script>
+		<script src="../../components/copyright-notice.js" defer></script>
+		<script src="../../components/related-content.js" defer></script>
+		<script src="../../components/site-header.js" type="module"></script>
+		<script src="../../components/edit-on-github.js" defer></script>
+	</head>
+	<body>
+		<a class="skip-link" href="#main-content">Skip to main content</a>
+		<main id="main-content">
+			<div class="page-wrapper">
+				<div class="page-content">
+					<page-hero title="File Conversion Program"></page-hero>
+					<hr>
+					<pre class="language-cobol"><code class="language-cobol">
+       &gt;&gt;SOURCE FORMAT IS FREE
+IDENTIFICATION DIVISION.
+PROGRAM-ID.  TERMINAL-EXAM.
+AUTHOR. Michael Coughlan.
+*&gt;Originally written for VAX COBOL 1990
+*&gt;Converted to GnuCOBOL 2002
+
+ENVIRONMENT DIVISION.
+INPUT-OUTPUT SECTION.
+FILE-CONTROL.
+    SELECT UNSORTED-NAMES ASSIGN TO "CLIENTS.dat"
+                 ORGANIZATION IS LINE SEQUENTIAL.
+
+    SELECT WORK-FILE ASSIGN TO "TEMP.dat".
+
+      SELECT SORTED-NAMES ASSIGN TO "SCLIENTS.dat"
+                 ORGANIZATION IS LINE SEQUENTIAL.
+
+    SELECT ERROR-FILE ASSIGN TO "ERROR.dat"
+                 ORGANIZATION IS LINE SEQUENTIAL.
+
+DATA DIVISION.
+FILE SECTION.
+
+FD  UNSORTED-NAMES.
+01  UNSORTED-REC           PIC X(99).
+
+SD  WORK-FILE.
+01  WORK-REC.
+    02 CLIENT-NAME         PIC X(35).
+    02 CLIENT-ADDRESS      PIC X(60).
+    02 COUNTY-NO           PIC 99.
+    02 CLIENT-NO           PIC 9999.
+
+FD  SORTED-NAMES.
+01  SORTED-REC             PIC X(101).
+
+FD  ERROR-FILE.
+01  ERROR-REC              PIC X(99).
+
+WORKING-STORAGE SECTION.
+01  COUNTY-TABLE.
+    02 COUNTY-VALUES.
+       03    FILLER        PIC X(11) VALUE "ANTRIM".
+       03    FILLER        PIC X(11) VALUE "ARMAGH".
+       03    FILLER        PIC X(11) VALUE "CARLOW".
+       03    FILLER        PIC X(11) VALUE "CAVAN".
+       03    FILLER        PIC X(11) VALUE "CLARE".
+       03    FILLER        PIC X(11) VALUE "CORK".
+       03    FILLER        PIC X(11) VALUE "DERRY".
+       03    FILLER        PIC X(11) VALUE "DONEGAL".
+       03    FILLER        PIC X(11) VALUE "DOWN".
+       03    FILLER        PIC X(11) VALUE "DUBLIN".
+       03    FILLER        PIC X(11) VALUE "FERMANAGH".
+       03    FILLER        PIC X(11) VALUE "GALWAY".
+       03    FILLER        PIC X(11) VALUE "KERRY".
+       03    FILLER        PIC X(11) VALUE "KILDARE".
+       03    FILLER        PIC X(11) VALUE "KILKENNY".
+       03    FILLER        PIC X(11) VALUE "LAOIS".
+       03    FILLER        PIC X(11) VALUE "LEITRIM".
+       03    FILLER        PIC X(11) VALUE "LIMERICK".
+       03    FILLER        PIC X(11) VALUE "LONGFORD".
+       03    FILLER        PIC X(11) VALUE "LOUTH".
+       03    FILLER        PIC X(11) VALUE "MAYO".
+       03    FILLER        PIC X(11) VALUE "MEATH".
+       03    FILLER        PIC X(11) VALUE "MONAGHAN".
+       03    FILLER        PIC X(11) VALUE "OFFALY".
+       03    FILLER        PIC X(11) VALUE "ROSCOMMON".
+       03    FILLER        PIC X(11) VALUE "SLIGO".
+       03    FILLER        PIC X(11) VALUE "TIPPERARY".
+       03    FILLER        PIC X(11) VALUE "TYRONE".
+       03    FILLER        PIC X(11) VALUE "WATERFORD".
+       03    FILLER        PIC X(11) VALUE "WESTMEATH".
+       03    FILLER        PIC X(11) VALUE "WEXFORD".
+       03    FILLER        PIC X(11) VALUE "WICKLOW".
+    02 FILLER REDEFINES COUNTY-VALUES.
+       03    COUNTY-NAME OCCURS 32 TIMES
+                ASCENDING KEY COUNTY-NAME
+                INDEXED BY COUNTY-NUM
+                PIC X(11).
+
+
+01  FILLER                 PIC 9 VALUE 0.
+    88 END-OF-FILE         VALUE 1.
+
+01  LOWER-CASE             PIC X(26)
+        VALUE "abcdefghijklmnopqrstuvwxyz".
+
+01  UPPER-CASE             PIC X(26)
+        VALUE "ABCDEFGHIJKLMNOPQRSTUVWXYZ".
+
+01  HOLD-ITEMS.
+    02 HOLD-CLIENT         PIC X(35).
+    02 HOLD-NAME           PIC X(35).
+    02 HOLD-COUNTY         PIC X(11).
+    02 HOLD-CLIENT-NO      PIC X(4).
+
+01  PTR-ITEMS.
+    02 UNSTR-PTR           PIC 99.
+       88 END-OF-ADDRESS   VALUE 61.
+       88 END-OF-NAME      VALUE 36.
+    02 STR-PTR             PIC 99.
+    02 NAME-END            PIC 99.
+
+PROCEDURE DIVISION.
+CONVERT-FILE.
+    SORT WORK-FILE ON ASCENDING COUNTY-NO, CLIENT-NAME
+        INPUT PROCEDURE IS CONVERT-RECORDS
+        GIVING SORTED-NAMES.
+    STOP RUN.
+
+CONVERT-RECORDS.
+    OPEN INPUT UNSORTED-NAMES
+    OPEN OUTPUT ERROR-FILE
+    READ UNSORTED-NAMES
+        AT END SET END-OF-FILE TO TRUE
+    END-READ
+    PERFORM UNPACK-RECORDS UNTIL END-OF-FILE
+    CLOSE ERROR-FILE
+    CLOSE UNSORTED-NAMES.
+
+UNPACK-RECORDS.
+    MOVE SPACES TO WORK-REC
+    MOVE 1 TO UNSTR-PTR.
+
+    UNSTRING UNSORTED-REC
+        DELIMITED BY ","
+        INTO HOLD-CLIENT, CLIENT-ADDRESS, HOLD-CLIENT-NO
+    MOVE HOLD-CLIENT-NO TO CLIENT-NO.
+
+    PERFORM UNTIL END-OF-ADDRESS
+        UNSTRING CLIENT-ADDRESS DELIMITED BY ALL SPACES
+            INTO HOLD-COUNTY
+            WITH POINTER UNSTR-PTR
+
+    END-PERFORM
+
+    INSPECT HOLD-COUNTY CONVERTING LOWER-CASE TO UPPER-CASE.
+    SEARCH ALL COUNTY-NAME
+        AT END WRITE ERROR-REC FROM UNSORTED-REC
+        WHEN COUNTY-NAME(COUNTY-NUM) = HOLD-COUNTY
+            SET COUNTY-NO TO COUNTY-NUM
+            PERFORM RESTRUCTURE-NAME
+            RELEASE WORK-REC
+    END-SEARCH
+    MOVE SPACES TO UNSORTED-REC
+    READ UNSORTED-NAMES
+        AT END SET END-OF-FILE TO TRUE
+    END-READ.
+
+RESTRUCTURE-NAME.
+    MOVE 1 TO UNSTR-PTR, STR-PTR.
+    PERFORM UNTIL END-OF-NAME
+        MOVE UNSTR-PTR TO NAME-END
+        UNSTRING HOLD-CLIENT DELIMITED BY ALL SPACES
+            INTO HOLD-NAME
+            WITH POINTER UNSTR-PTR
+    END-PERFORM
+
+    STRING HOLD-NAME DELIMITED BY SPACES
+        SPACE DELIMITED BY SIZE
+        INTO CLIENT-NAME
+        WITH POINTER STR-PTR.
+
+    MOVE 1 TO UNSTR-PTR
+    PERFORM UNTIL UNSTR-PTR &gt;= NAME-END
+        UNSTRING HOLD-CLIENT DELIMITED BY SPACES
+            INTO HOLD-NAME
+            WITH POINTER UNSTR-PTR
+        STRING HOLD-NAME DELIMITED BY SPACES
+            SPACE DELIMITED BY SIZE
+            INTO CLIENT-NAME
+            WITH POINTER STR-PTR
+    END-PERFORM.
+ </code></pre>
+					<div class="page-footer">
+						<related-content
+							lectures="../../course/SequentialFiles1.html|Sequential Files 1, ../../course/SequentialFiles2.html|Sequential Files 2, ../../course/SequentialFiles3.html|Sequential Files 3, ../../course/SortMerge.html|SORT and MERGE"
+							examples="Exm-FileConversion.html|File Conversion – Exam Paper, ../../examples/SeqWrite/SEQWRITE.html|Writing to a Sequential File, ../../examples/SeqRead/SEQREAD.html|Reading a Sequential File, ../../examples/SeqRead/SEQREADno88.html|Reading a Sequential File (no 88)"
+							exercises="../SeqWrite.html|Writing Records, ../SeqRead.html|Reading Sequential Files, ../SeqReadIf.html|Counting Records, ../SeqInsert.html|Inserting Records"
+						></related-content>
+						<hr>
+						<copyright-notice type="examples"></copyright-notice>
+						<edit-on-github></edit-on-github>
+						<p class="center-block"><a href="Exm-FileConversion.html">&larr; Back to specification</a></p>
+					</div>
+				</div>
+			</div>
+		</main>
+	</body>
+</html>

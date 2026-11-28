@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
+		<script>
+		(function () {
+			var t = localStorage.getItem("lc-theme");
+			if (t === "dark" || t === "light") {
+				document.documentElement.setAttribute("data-theme", t);
+				var color = t === "dark" ? "#1a1a1a" : "#ffffff";
+				var meta = document.querySelector('meta[name="theme-color"]:not([media])');
+				if (!meta) {
+					meta = document.createElement("meta");
+					meta.name = "theme-color";
+					document.head.appendChild(meta);
+				}
+				meta.content = color;
+			}
+		})();
+		</script>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "LearningResource",
+				"name": "File Conversion",
+				"description": "A program is required to convert the unsorted Client-Names file of free-format, variable length, records into a sorted file of fixed length records. The",
+				"url": "https://bushidocodes.github.io/limerick-cobol/exercises/Exm-FileConversion/Exm-FileConversion.html",
+				"position": 16,
+				"isPartOf": {
+					"@type": "Collection",
+					"name": "COBOL Programming Exercises",
+					"url": "https://bushidocodes.github.io/limerick-cobol/exercises/index.html"
+				},
+				"provider": {
+					"@type": "Person",
+					"name": "Michael Coughlan",
+					"affiliation": {
+						"@type": "Organization",
+						"name": "University of Limerick CSIS"
+					}
+				},
+				"educationalLevel": "beginner",
+				"inLanguage": "en",
+				"learningResourceType": "Exercise"
+			}
+		</script>
+		<title>File Conversion Program (Exam Paper)</title>
+		<meta
+			name="description"
+			content="A program is required to convert the unsorted Client-Names file of free-format, variable length, records into a sorted file of fixed length records. The"
+		>
+		<link
+			rel="canonical"
+			href="https://bushidocodes.github.io/limerick-cobol/exercises/Exm-FileConversion/Exm-FileConversion.html"
+		>
+		<link
+			rel="prev"
+			href="https://bushidocodes.github.io/limerick-cobol/exercises/Exm-AcmeStockReorder/Exm-AcmeStockReorder.html"
+		>
+		<link
+			rel="next"
+			href="https://bushidocodes.github.io/limerick-cobol/exercises/Exm-USSRshipRpt/Exm-USSRshipRpt.html"
+		>
+		<!-- Open Graph -->
+		<meta property="og:type" content="website">
+		<meta
+			property="og:url"
+			content="https://bushidocodes.github.io/limerick-cobol/exercises/Exm-FileConversion/Exm-FileConversion.html"
+		>
+		<meta property="og:title" content="File Conversion Program (Exam Paper)">
+		<meta
+			property="og:description"
+			content="A program is required to convert the unsorted Client-Names file of free-format, variable length, records into a sorted file of fixed length records. The"
+		>
+		<meta property="og:image" content="https://bushidocodes.github.io/limerick-cobol/pics/og/exercises.png">
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="File Conversion Program (Exam Paper)">
+		<meta
+			name="twitter:description"
+			content="A program is required to convert the unsorted Client-Names file of free-format, variable length, records into a sorted file of fixed length records. The"
+		>
+		<link href="../../course/Resources/css/course.css" rel="stylesheet">
+		<link href="../../course/Resources/css/course-components.css" rel="stylesheet">
+		<script src="../../components/theme-toggle.js" defer></script>
+		<script src="../../components/page-hero.js" defer></script>
+		<script src="../../components/site-search.js" defer></script>
+		<script src="../../components/copyright-notice.js" defer></script>
+		<script src="../../components/related-content.js" defer></script>
+		<script src="../../components/exercise-progress.js" defer></script>
+		<script src="../../components/exercises-sidebar.js" type="module"></script>
+		<script src="../../components/exercises-nav.js" defer></script>
+		<script src="../../components/site-header.js" type="module"></script>
+		<script src="../../components/edit-on-github.js" defer></script>
+	</head>
+	<body>
+		<a class="skip-link" href="#main-content">Skip to main content</a>
+		<main id="main-content">
+			<div class="page-wrapper">
+				<div class="page-content">
+					<page-hero title="File Conversion Program"></page-hero>
+					<hr>
+
+					<dl class="exam-meta">
+						<dt>Time to complete</dt>
+						<dd>This is a tough one. Allow 6 hours continuous.</dd>
+						<dt>Program Download</dt>
+						<dd>
+							<a href="FileConv.cbl">FileConv.cbl</a>
+							is a model answer. Don't look at this until you have made your own attempt at the program.
+						</dd>
+						<dt>Example Output</dt>
+						<dd>
+							<p><a href="SCLIENTS.dat">SCLIENTS.dat</a> (The sorted clients file)</p>
+							<p><a href="ERROR.dat">ERROR.dat</a> (The error file)</p>
+						</dd>
+						<dt>Example Input</dt>
+						<dd>
+							<p><a href="CLIENTS.dat">CLIENTS.dat</a> (The unsorted Client-Names file)</p>
+						</dd>
+						<dt>Major Constructs</dt>
+						<dd>
+							Sequential files, SORT with Input Procedure, Pre-Defined Table of values, STRING, UNSTRING,
+							INSPECT, SEARCH ALL
+						</dd>
+					</dl>
+					<hr>
+
+					<section>
+						<h2>Introduction</h2>
+						<p>
+							A program is required to convert the unsorted Client-Names file of free-format, variable
+							length, records into a sorted file of fixed length records. The sorted file must be sorted
+							into ascending Client-Name within ascending County-Name. In addition to converting and
+							sorting the file, the program must ensure that the county name is valid and must convert it
+							to a county number.
+						</p>
+					</section>
+
+					<section>
+						<h2>File Descriptions</h2>
+
+						<h3>The Client-Names File (input)</h3>
+						<p>
+							The records of the Client-Names file are unsorted, free-format, variable length records
+							where the fields are separated by commas. While the fields do not occupy specific character
+							positions, they are in a specific order. The Client-Name is first, the Client-Address is
+							next and the Client-Number is last. The fields also have a maximum size. The Client-Name is
+							a maximum of 35 characters, the Address is a maximum of 60 characters long and the
+							Client-Number is always 4 digits long.
+						</p>
+						<p>
+							The constituent parts of the fields are separated by one or more spaces. The fields may be
+							upper case or lower case or a mixture of these. In the Address field the County Name will
+							always be the last part of the address.
+						</p>
+						<p>Some example records are;</p>
+						<pre>
+Michael Terence Ryan,34 Winchester Drive Dublin 3 Co. Dublin,0123
+MARY TYLER MOORE,THIS IS AN INVALID ADDRESS,1432
+Fred James Hoyle,17 Starry Lane Cork Co. Cork,0012</pre>
+
+						<h3>The Sorted-Clients File (output)</h3>
+						<p>
+							The Sorted-Clients file is produced from the unsorted Client-Names file. The records of the
+							file must be fixed length records held in ascending Client-Name within ascending County-Num.
+							Each record has the following description.
+						</p>
+						<div class="center-block">
+							<table class="data-table">
+								<tr>
+									<td class="cell-label">
+										<p class="center-block"><b>Field</b></p>
+									</td>
+									<td class="cell-label">
+										<p class="center-block"><b>Type</b></p>
+									</td>
+									<td class="cell-label">
+										<p class="center-block"><b>Length</b></p>
+									</td>
+									<td class="cell-label">
+										<p class="center-block"><b>Value</b></p>
+									</td>
+								</tr>
+								<tr>
+									<td>Client-Name</td>
+									<td><div class="center-block">X</div></td>
+									<td><div class="center-block">30</div></td>
+									<td><div class="center-block">--</div></td>
+								</tr>
+								<tr>
+									<td>Client-Address</td>
+									<td><div class="center-block">X</div></td>
+									<td><div class="center-block">45</div></td>
+									<td><div class="center-block">--</div></td>
+								</tr>
+								<tr>
+									<td>County-Num</td>
+									<td><div class="center-block">9</div></td>
+									<td><div class="center-block">2</div></td>
+									<td><div class="center-block">1-32</div></td>
+								</tr>
+								<tr>
+									<td>Client-Num</td>
+									<td><div class="center-block">9</div></td>
+									<td><div class="center-block">4</div></td>
+									<td><div class="center-block">0001-9999</div></td>
+								</tr>
+							</table>
+						</div>
+						<p>
+							This file only contains records with valid county names. Records with invalid county names
+							must be written to an error file.
+						</p>
+						<p>
+							The Client-Name in the sorted file must have the surname first so that the sorting will be
+							done correctly.
+						</p>
+						<p>Some sample records are;</p>
+						<pre>
+Hoyle Fred James              17 Starry Lane Cork Co. CORK                060012
+Ryan Michael Terence          34 Winchester Drive Dubline 7 Co. Dublin    090123
+     </pre>
+
+						<h3>The Error File</h3>
+						<p>
+							Any records that are found to contain invalid county names are sent to an Error File. This
+							file has the same format as the input file
+						</p>
+						<p>An example error record is;</p>
+						<blockquote>
+							<p>Mary Tyler Moore,This is an invalid address,1435</p>
+						</blockquote>
+					</section>
+
+					<section>
+						<h2>Appendix</h2>
+						<p>
+							The names, and corresponding county numbers, of the 32 counties of Ireland are given in the
+							table below.
+						</p>
+						<div class="center-block">
+							<table class="data-table">
+								<tr class="row-label">
+									<td>
+										<div class="center-block"><b>County Num</b></div>
+									</td>
+									<td>
+										<div class="center-block"><b>County Name</b></div>
+									</td>
+								</tr>
+								<tr>
+									<td><p class="center-block">1</p></td>
+									<td><p>Antrim</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">2</p></td>
+									<td><p>Armagh</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">3</p></td>
+									<td><p>Carlow</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">4</p></td>
+									<td><p>Cavan</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">5</p></td>
+									<td><p>Clare</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">6</p></td>
+									<td><p>Cork</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">7</p></td>
+									<td><p>Derry</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">8</p></td>
+									<td><p>Donegal</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">9</p></td>
+									<td><p>Down</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">10</p></td>
+									<td><p>Dublin</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">11</p></td>
+									<td><p>Fermanagh</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">12</p></td>
+									<td><p>Galway</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">13</p></td>
+									<td><p>Kerry</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">14</p></td>
+									<td><p>Kildare</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">15</p></td>
+									<td><p>Kilkenny</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">16</p></td>
+									<td><p>Laois</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">17</p></td>
+									<td><p>Leitrim</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">18</p></td>
+									<td><p>Limerick</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">19</p></td>
+									<td><p>Longford</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">20</p></td>
+									<td><p>Louth</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">21</p></td>
+									<td><p>Mayo</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">22</p></td>
+									<td><p>Meath</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">23</p></td>
+									<td><p>Monaghan</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">24</p></td>
+									<td><p>Offaly</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">25</p></td>
+									<td><p>Roscommon</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">26</p></td>
+									<td><p>Sligo</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">27</p></td>
+									<td><p>Tipperary</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">28</p></td>
+									<td><p>Tyrone</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">29</p></td>
+									<td><p>Westmeath</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">30</p></td>
+									<td><p>Waterford</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">31</p></td>
+									<td><p>Wexford</p></td>
+								</tr>
+								<tr>
+									<td><p class="center-block">32</p></td>
+									<td><p>Wicklow</p></td>
+								</tr>
+							</table>
+						</div>
+					</section>
+
+					<div class="page-footer">
+						<related-content
+							lectures="../../course/SequentialFiles1.html|Sequential Files 1, ../../course/SequentialFiles2.html|Sequential Files 2, ../../course/SequentialFiles3.html|Sequential Files 3, ../../course/SortMerge.html|SORT and MERGE"
+							examples="Prg-FileConversion.html|File Conversion – Sample Solution, ../../examples/SeqWrite/SEQWRITE.html|Writing to a Sequential File, ../../examples/SeqRead/SEQREAD.html|Reading a Sequential File, ../../examples/SeqRead/SEQREADno88.html|Reading a Sequential File (no 88)"
+							exercises="../SeqWrite.html|Writing Records, ../SeqRead.html|Reading Sequential Files, ../SeqReadIf.html|Counting Records, ../SeqInsert.html|Inserting Records"
+						></related-content>
+						<hr>
+						<exercises-nav></exercises-nav>
+						<copyright-notice type="exercises"></copyright-notice>
+						<edit-on-github></edit-on-github>
+						<p class="center-block"><a href="../index.html">&larr; Back to COBOL Exercises</a></p>
+					</div>
+				</div>
+			</div>
+		</main>
+	</body>
+</html>
