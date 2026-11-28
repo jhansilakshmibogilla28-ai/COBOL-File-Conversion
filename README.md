@@ -34,3 +34,11 @@ cobc -x -free -Wall -o build/FILECONV src/FILECONV.cbl
 - 29 valid records processed.
 - 3 invalid records processed.
 - Both output files matched the supplied expected sample files.
+
+## Screenshots
+
+### COBOL Source Code
+![COBOL Source Code](screenshots/01-cobol-source.png)
+
+### Program Execution
+![Program Execution](screenshots/02-program-execution.png)
